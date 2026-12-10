@@ -1,6 +1,11 @@
 use std::io::{self, Write};
 use std::process::Command;
 
+struct Shell {
+    palette: &'static [(u8, u8, u8)],
+    running: bool,
+}
+
 const MEOW: [(u8, u8, u8); 5] = [
     (255, 255, 255),
     (255, 255, 255),
@@ -43,13 +48,13 @@ fn main() -> io::Result<()> {
             }
             continue;
         }
-        if cmd == "blahaj" {
+        if cmd == "querr" {
             const MEOW: [(u8, u8, u8); 5] = [
-                (91, 206, 250),  // blue
-                (245, 169, 184), // pink
-                (255, 255, 255), // white
-                (245, 169, 184), // pink
-                (91, 206, 250),  // blue
+                (91, 206, 250),
+                (245, 169, 184),
+                (255, 255, 255),
+                (245, 169, 184),
+                (91, 206, 250), // blue
             ];
             print!("{}", prompt());
             continue;
